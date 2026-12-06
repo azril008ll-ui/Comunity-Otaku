@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORM MEMBER - Perkumpulan Wibu/Otaku</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0f0f1a;color:#fff;padding:16px}
+.container{max-width:650px;margin:auto}
+header{text-align:center;margin:10px 0 18px}
+header h1{margin:0;font-size:26px;line-height:1.3}
+header h1 span{color:#ff4d6d}
+header p{color:#aaa;font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid #333;background:#1c1c2e;color:#ccc;cursor:pointer;font-weight:bold}
+.tabs button.active{background:#ff4d6d;color:#fff;border-color:#ff4d6d}
+.card{background:#1c1c2e;border:1px solid #2e2e4a;border-radius:16px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 6px}
+label span{color:#ff4d6d}
+input[type=text],textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#25253a;color:#fff;outline:none;font-family:inherit}
+input:focus,textarea:focus{border-color:#ff4d6d}
+textarea{resize:vertical;min-height:70px}
+.gender{display:flex;gap:10px}
+.gender label{flex:1;background:#25253a;border:1px solid #333;border-radius:12px;padding:14px;text-align:center;cursor:pointer;margin:0;font-size:15px}
+.gender input{display:none}
+.gender label:has(input:checked){background:#ff4d6d;border-color:#ff4d6d;color:#fff}
+.big-btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ff4d6d;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;margin-top:18px}
+.big-btn:active{transform:scale(.98)}
+.big-btn:disabled{opacity:.6;cursor:not-allowed}
+.big-btn.green{background:#22c55e}
+.small{font-size:12px;color:#aaa;line-height:1.6}
+.success{display:none;background:#14532d;border:1px solid #22c55e;border-radius:12px;padding:14px;text-align:center;margin-top:14px}
+.success.show{display:block}
+.errorbox{display:none;background:#450a0a;border:1px solid #ef4444;border-radius:12px;padding:14px;text-align:center;margin-top:14px}
+.errorbox.show{display:block}
+.stat{display:flex;gap:10px;margin-bottom:14px}
+.stat div{flex:1;background:#25253a;border-radius:12px;padding:12px;text-align:center}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:11px;color:#aaa}
+.search-row{display:flex;gap:8px;margin-bottom:10px}
+.search-row input{flex:1}
+.search-row select{width:140px}
+.member{border:1px solid #2e2e4a;border-radius:12px;padding:14px;margin-bottom:10px;background:#151527}
+.member h3{margin:0 0 4px;font-size:16px}
+.member p{margin:5px 0;font-size:13px;color:#ccc;line-height:1.6}
+.member p b{color:#fff}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;background:#333}
+.badge.cewek{background:#ff4d6d}
+.badge.cowok{background:#3b82f6}
+.del{float:right;background:#ef4444;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px}
+.admin-lock{text-align:center;padding:20px}
+.admin-lock input{max-width:250px;margin:10px auto;display:block}
+.hidden{display:none}
+.empty{text-align:center;color:#777;padding:30px}
+.loading{text-align:center;color:#888;padding:30px}
+</style>
+</head>
+<body>
+<div class="container">
+<header><h1>🌸 PERKUMPULAN <span>WIBU / OTAKU</span></h1><p>Form Pendaftaran Member Baru • Isi dengan jujur ya!</p></header>
+
+<div class="tabs">
+  <button id="tabForm" class="active" onclick="showTab('form')">📝 Isi Formulir</button>
+  <button id="tabAdmin" onclick="showTab('admin')">🔐 Admin</button>
+</div>
+
+<div id="pageForm">
+  <div class="card">
+    <label>Nama Kamu / Nickname <span>*</span></label>
+    <input type="text" id="nama" placeholder="Contoh: Dedi / orang_gabut7">
+
+    <label>1. Anime Favorit Kamu <span>*</span></label>
+    <input type="text" id="anime" placeholder="Contoh: One Piece, Frieren, Jujutsu Kaisen...">
+
+    <label>2. Karakter Favorit Kamu <span>*</span></label>
+    <input type="text" id="karakter" placeholder="Contoh: Luffy, Gojo, Frieren...">
+
+    <label>3. Alasan Suka Anime / Karakter Tersebut <span>*</span></label>
+    <textarea id="alasanSuka" placeholder="Cerita kenapa kamu suka... Misal: karena karakternya pantang nyerah, ceritanya sedih, dll"></textarea>
+
+    <label>4. Alasan Bergabung ke Perkumpulan Wibu/Otaku <span>*</span></label>
+    <textarea id="alasanGabung" placeholder="Misal: mau cari temen mabar, mau diskusi anime, mau cari temen nonton bareng..."></textarea>
+
+    <label>5. Kamu Cewek / Cowok? <span>*</span></label>
+    <div class="gender">
+      <label><input type="radio" name="gender" value="Cewek"> 👧 Cewek</label>
+      <label><input type="radio" name="gender" value="Cowok"> 👦 Cowok</label>
+    </div>
+
+    <div class="success" id="successBox">✅ Berhasil terkirim! Makasih udah isi, tunggu di-ACC admin Perkumpulan Wibu/Otaku ya!</div>
+    <div class="errorbox" id="errorBox"></div>
+
+    <button class="big-btn" id="btnKirim" onclick="kirimForm()">🚀 KIRIM FORMULIR</button>
+    <p class="small" style="text-align:center;margin-top:10px">Data kamu hanya dilihat admin. Jangan isi data asli seperti alamat / password.</p>
+  </div>
+</div>
+
+<div id="pageAdmin" class="hidden">
+  <div class="card admin-lock" id="loginBox">
+    <h3>🔐 Login Admin Perkumpulan Wibu/Otaku</h3>
+    <p class="small">Masukkan password admin untuk lihat data member</p>
+    <input type="password" id="adminPass" placeholder="Password admin">
+    <button class="big-btn" onclick="loginAdmin()">MASUK</button>
+    <p class="small">Password default: <b>admin123</b><br>Ganti di kode bagian <b>ADMIN_PASSWORD</b></p>
+  </div>
+
+  <div id="adminContent" class="hidden">
+    <div class="stat">
+      <div><b id="totalAll">0</b><span>Total Member</span></div>
+      <div><b id="totalCewek">0</b><span>👧 Cewek</span></div>
+      <div><b id="totalCowok">0</b><span>👦 Cowok</span></div>
+    </div>
+
+    <div class="card">
+      <div class="search-row">
+        <input type="text" id="searchAdmin" placeholder="🔍 Cari nama / anime / karakter..." oninput="renderAdmin()">
+        <select id="filterGender" onchange="renderAdmin()">
+          <option value="Semua">Semua Gender</option>
+          <option value="Cewek">Cewek aja</option>
+          <option value="Cowok">Cowok aja</option>
+        </select>
+      </div>
+      <button class="big-btn" style="background:#2563eb" onclick="fetchMembers()">🔄 REFRESH DATA</button>
+      <button class="big-btn green" onclick="exportCSV()">📥 EXPORT KE EXCEL (CSV)</button>
+      <button class="big-btn" style="background:#333;margin-top:8px" onclick="logoutAdmin()">🚪 Keluar Admin</button>
+    </div>
+
+    <div id="listMember"><div class="loading">Memuat data...</div></div>
+  </div>
+</div>
+
+<footer style="text-align:center;color:#555;font-size:11px;margin:18px 0">Perkumpulan Wibu / Otaku © 2026</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ============ KONFIGURASI SUPABASE ============
+   Ganti 2 nilai di bawah dengan punya kamu sendiri.
+   Ambil dari: Project Settings -> API di dashboard Supabase
+================================================= */
+const SUPABASE_URL = "https://xhfwtkaclnwntnrxxllg.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhoZnd0a2FjbG53bnRucnh4bGxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTIyODUsImV4cCI6MjExMjEyODI4NX0.z8uc07F4jHtipe68CpG_a0jGqmE4HoBCL0ZzsWNIVxU";
+
+const ADMIN_PASSWORD = "DurabbleSainsImportable"; // <-- GANTI PASSWORD KAMU DI SINI, CONTOH: "wibu123"
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let members = [];
+
+function showTab(tab){
+  document.getElementById('pageForm').classList.toggle('hidden', tab!=='form');
+  document.getElementById('pageAdmin').classList.toggle('hidden', tab!=='admin');
+  document.getElementById('tabForm').classList.toggle('active', tab==='form');
+  document.getElementById('tabAdmin').classList.toggle('active', tab==='admin');
+  if(tab==='admin' && !document.getElementById('adminContent').classList.contains('hidden')) fetchMembers();
+}
+
+async function kirimForm(){
+  const nama=document.getElementById('nama').value.trim();
+  const anime=document.getElementById('anime').value.trim();
+  const karakter=document.getElementById('karakter').value.trim();
+  const alasanSuka=document.getElementById('alasanSuka').value.trim();
+  const alasanGabung=document.getElementById('alasanGabung').value.trim();
+  const gender=document.querySelector('input[name="gender"]:checked')?.value;
+  const errBox=document.getElementById('errorBox');
+  errBox.classList.remove('show');
+
+  if(!nama||!anime||!karakter||!alasanSuka||!alasanGabung||!gender){
+    alert('Masih ada yang kosong! Isi semua ya, nomor 1-5 wajib.');
+    return;
+  }
+
+  const btn=document.getElementById('btnKirim');
+  btn.disabled=true; btn.textContent='Mengirim...';
+
+  const { error } = await sb.from('members').insert({
+    nama, anime, karakter,
+    alasan_suka: alasanSuka,
+    alasan_gabung: alasanGabung,
+    gender
+  });
+
+  btn.disabled=false; btn.textContent='🚀 KIRIM FORMULIR';
+
+  if(error){
+    errBox.textContent = 'Gagal mengirim: ' + error.message + ' (cek apakah SUPABASE_URL/ANON_KEY sudah benar)';
+    errBox.classList.add('show');
+    return;
+  }
+
+  document.getElementById('successBox').classList.add('show');
+  ['nama','anime','karakter','alasanSuka','alasanGabung'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('input[name="gender"]').forEach(r=>r.checked=false);
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(()=>document.getElementById('successBox').classList.remove('show'), 4000);
+}
+
+function loginAdmin(){
+  const pass=document.getElementById('adminPass').value;
+  if(pass===ADMIN_PASSWORD){
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('adminContent').classList.remove('hidden');
+    fetchMembers();
+  }else{ alert('Password salah!'); }
+}
+function logoutAdmin(){
+  document.getElementById('loginBox').classList.remove('hidden');
+  document.getElementById('adminContent').classList.add('hidden');
+  document.getElementById('adminPass').value='';
+}
+
+async function fetchMembers(){
+  const box=document.getElementById('listMember');
+  box.innerHTML='<div class="loading">Memuat data...</div>';
+  const { data, error } = await sb.from('members').select('*').order('tanggal', { ascending:false });
+  if(error){
+    box.innerHTML = '<div class="empty">Gagal memuat data: '+escapeHtml(error.message)+'</div>';
+    return;
+  }
+  members = data || [];
+  renderAdmin();
+}
+
+function renderAdmin(){
+  if(document.getElementById('adminContent').classList.contains('hidden')) return;
+  const q=(document.getElementById('searchAdmin').value||'').toLowerCase();
+  const fg=document.getElementById('filterGender').value;
+  document.getElementById('totalAll').textContent=members.length;
+  document.getElementById('totalCewek').textContent=members.filter(m=>m.gender==='Cewek').length;
+  document.getElementById('totalCowok').textContent=members.filter(m=>m.gender==='Cowok').length;
+  let filtered=members.filter(m=>{
+    const matchQ=(m.nama+' '+m.anime+' '+m.karakter+' '+m.alasan_suka+' '+m.alasan_gabung).toLowerCase().includes(q);
+    const matchG=fg==='Semua'||m.gender===fg;
+    return matchQ&&matchG;
+  });
+  const box=document.getElementById('listMember');
+  if(!filtered.length){ box.innerHTML='<div class="empty">Belum ada member yang daftar / tidak ditemukan.</div>'; return; }
+  box.innerHTML='';
+  filtered.forEach(m=>{
+    const div=document.createElement('div'); div.className='member';
+    const tgl = m.tanggal ? new Date(m.tanggal).toLocaleString('id-ID') : '';
+    div.innerHTML=`
+      <button class="del" onclick="hapusMember(${m.id})">Hapus</button>
+      <h3>${escapeHtml(m.nama)} <span class="badge ${m.gender==='Cewek'?'cewek':'cowok'}">${m.gender==='Cewek'?'👧 Cewek':'👦 Cowok'}</span></h3>
+      <p style="color:#888;font-size:11px">📅 ${tgl}</p>
+      <p><b>1. Anime Favorit:</b> ${escapeHtml(m.anime)}</p>
+      <p><b>2. Karakter Favorit:</b> ${escapeHtml(m.karakter)}</p>
+      <p><b>3. Alasan Suka:</b> ${escapeHtml(m.alasan_suka)}</p>
+      <p><b>4. Alasan Gabung:</b> ${escapeHtml(m.alasan_gabung)}</p>
+    `;
+    box.appendChild(div);
+  });
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+async function hapusMember(id){
+  if(!confirm('Yakin hapus member ini?')) return;
+  const { error } = await sb.from('members').delete().eq('id', id);
+  if(error){ alert('Gagal hapus: '+error.message); return; }
+  members=members.filter(m=>m.id!==id);
+  renderAdmin();
+}
+
+function exportCSV(){
+  if(!members.length){ alert('Belum ada data'); return; }
+  let csv='Nama,Anime Favorit,Karakter Favorit,Alasan Suka,Alasan Gabung,Gender,Tanggal\n';
+  members.forEach(m=>{
+    const tgl = m.tanggal ? new Date(m.tanggal).toLocaleString('id-ID') : '';
+    const row=[m.nama,m.anime,m.karakter,m.alasan_suka,m.alasan_gabung,m.gender,tgl].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',');
+    csv+=row+'\n';
+  });
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='data-member-wibu-otaku.csv'; a.click();
+}
+</script>
+</body>
+</html>
